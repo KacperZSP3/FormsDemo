@@ -1,0 +1,297 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<!--
+    ============================================================================
+    LEKCJA: Tworzenie formularzy rejestracji/logowania
+    Plik: FormularzPage.xaml — kompletny formularz rejestracji
+    ============================================================================
+    Komentarze odwołują się do sekcji w: "Formularze.md"
+    ============================================================================
+-->
+    
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FormsDemo.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Formularz rejestracji"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <BoxView HeightRequest="2" Color="Gray" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 1: ENTRY — IMIĘ I NAZWISKO                            -->
+            <!-- >>>Sekcja 2.1: Text, Placeholder, MaxLength      -->
+            <!--                                                              -->
+            <!-- Entry to jednowierszowe pole tekstowe.                       -->
+            <!-- Placeholder wyświetla podpowiedź gdy pole jest puste.        -->
+            <!-- MaxLength ogranicza liczbę znaków (tu: 50).                  -->
+            <!-- ============================================================ -->
+            <Label Text="Imię i nazwisko"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="ImieEntry"
+                   Placeholder="Wpisz imię i nazwisko"
+                   PlaceholderColor="Gray"
+                   MaxLength="50"
+                   Keyboard="Text"
+                   ReturnType="Next"
+                   ClearButtonVisibility="WhileEditing"
+                   TextChanged="OnFieldTextChanged" />
+            <!--
+                Sekcja 2.6 — ClearButtonVisibility="WhileEditing"
+                wyświetla przycisk "X" do czyszczenia podczas edycji.
+
+                Sekcja 2.5 — ReturnType="Next" zmienia wygląd
+                przycisku Return na klawiaturze na "Dalej".
+
+                Sekcja 2.4 — TextChanged uruchamia walidację na żywo.
+            -->
+
+            <!-- Label błędu — domyślnie ukryty -->
+            <Label x:Name="ImieError"
+                   Text="Pole imię jest wymagane"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="False" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 2: ENTRY — EMAIL                                      -->
+            <!-- >>>Sekcja 2.3: Keyboard (Email)                  -->
+            <!--                                                              -->
+            <!-- Keyboard="Email" wyświetla klawiaturę z @ i .               -->
+            <!-- Ułatwia użytkownikowi wpisywanie adresu email.               -->
+            <!-- ============================================================ -->
+            <Label Text="Adres email"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="EmailEntry"
+                   Placeholder="nazwa@domena.pl"
+                   Keyboard="Email"
+                   ReturnType="Next"
+                   ClearButtonVisibility="WhileEditing"
+                   TextChanged="OnFieldTextChanged" />
+            <!--
+                Sekcja 2.3 — Keyboard="Email" — klawiatura z symbolem @.
+                Inne opcje: Numeric, Telephone, Url, Chat, Text, Default, Plain.
+            -->
+
+            <Label x:Name="EmailError"
+                   Text="Podaj poprawny adres email"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="False" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 3: ENTRY — HASŁO                                      -->
+            <!-- >>>Sekcja 2.2: IsPassword                        -->
+            <!--                                                              -->
+            <!-- IsPassword="True" maskuje wpisywane znaki kropkami/gwiazdkami -->
+            <!-- Tekst nie jest widoczny — ochrona prywatności.               -->
+            <!-- ============================================================ -->
+            <Label Text="Hasło"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="HasloEntry"
+                   Placeholder="Minimum 6 znaków"
+                   IsPassword="True"
+                   MaxLength="30"
+                   ReturnType="Next"
+                   TextChanged="OnFieldTextChanged" />
+            <!--
+                Sekcja 2.2 — IsPassword="True" — znaki są ukryte.
+                Sekcja 2.1 — MaxLength="30" ogranicza długość hasła.
+            -->
+
+            <Label x:Name="HasloError"
+                   Text="Hasło musi mieć minimum 6 znaków"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="False" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 4: ENTRY — NUMER TELEFONU                             -->
+            <!-- >>>Sekcja 2.3: Keyboard (Telephone)              -->
+            <!-- ============================================================ -->
+            <Label Text="Numer telefonu (opcjonalnie)"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+
+            <Entry x:Name="TelefonEntry"
+                   Placeholder="np. 123456789"
+                   Keyboard="Telephone"
+                   MaxLength="15"
+                   ReturnType="Done" />
+            <!--
+                Sekcja 2.3 — Keyboard="Telephone" wyświetla klawiaturę
+                numeryczną zoptymalizowaną pod numery telefonów.
+
+                Sekcja 2.5 — ReturnType="Done" — przycisk "Gotowe".
+            -->
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 5: PICKER — KRAJ                                      -->
+            <!-- >>>Sekcja 4: Kontrolka Picker                    -->
+            <!--                                                              -->
+            <!-- Picker wyświetla rozwijaną listę opcji.                      -->
+            <!-- Title pełni rolę placeholdera (Sekcja 4.3).                  -->
+            <!-- Items można wypełnić w XAML lub C# (Sekcja 4.1).            -->
+            <!-- ============================================================ -->
+            <Label Text="Kraj"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+
+            <!--
+                Sekcja 4.1 — Picker.ItemsSource z x:Array to jeden ze
+                sposobów wypełniania danymi. Drugi to Items.Add() w C#.
+
+                Sekcja 4.3 — Title="Wybierz kraj" działa jak placeholder.
+
+                Sekcja 4.2 — SelectedIndexChanged reaguje na wybór.
+            -->
+            <Picker x:Name="KrajPicker"
+                    Title="Wybierz kraj"
+                    SelectedIndexChanged="OnKrajPickerChanged">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Polska</x:String>
+                        <x:String>Niemcy</x:String>
+                        <x:String>Wielka Brytania</x:String>
+                        <x:String>Francja</x:String>
+                        <x:String>Hiszpania</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 6: DATEPICKER — DATA URODZENIA                        -->
+            <!-- >>>Sekcja 5: DatePicker                          -->
+            <!--                                                              -->
+            <!-- MinimumDate i MaximumDate ograniczają zakres dat.             -->
+            <!-- Format="d" to krótki format daty (np. 15.03.2000).           -->
+            <!-- ============================================================ -->
+            <Label Text="Data urodzenia"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+
+            <DatePicker x:Name="DataUrodzeniaDatePicker"
+                        MinimumDate="01/01/1920"
+                        MaximumDate="12/31/2015"
+                        Format="d" />
+            <!--
+                Sekcja 5.1 — MinimumDate/MaximumDate ograniczają zakres.
+                Tu: od 1920 do 2015 (min. 10 lat).
+
+                Sekcja 5.2 — Format="d" = krótki format.
+                Inne: "D" (długi), "M" (miesiąc/dzień), "Y" (rok/miesiąc).
+            -->
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 7: EDITOR — UWAGI                                     -->
+            <!-- >>>Sekcja 3: Kontrolka Editor                    -->
+            <!--                                                              -->
+            <!-- Editor to pole wielowierszowe.                               -->
+            <!-- AutoSize="TextChanges" dopasowuje wysokość do tekstu.        -->
+            <!-- ============================================================ -->
+            <Label Text="Dodatkowe uwagi (opcjonalnie)"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+
+            <Editor x:Name="UwagiEditor"
+                    Placeholder="Napisz coś o sobie..."
+                    AutoSize="TextChanges"
+                    MaxLength="500"
+                    HeightRequest="100" />
+            <!--
+                Sekcja 3.1 — AutoSize="TextChanges" — Editor rośnie
+                wraz z ilością tekstu. UWAGA: nie działa gdy
+                ustawiono HeightRequest (tu ustawiamy jako minimum).
+
+                Sekcja 3.2 — Różnica: Entry = 1 linia, Editor = wiele linii.
+            -->
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 8: CHECKBOX — REGULAMIN                               -->
+            <!-- >>>Sekcja 6: CheckBox                            -->
+            <!--                                                              -->
+            <!-- IsChecked (bool) — czy zaznaczony.                           -->
+            <!-- CheckedChanged — zdarzenie przy zmianie stanu.               -->
+            <!-- ============================================================ -->
+            <HorizontalStackLayout Spacing="10"
+                                   VerticalOptions="Center">
+
+                <CheckBox x:Name="RegulaminCheckBox"
+                          Color="DarkBlue"
+                          CheckedChanged="OnRegulaminCheckedChanged" />
+                <!--
+                    Sekcja 6.1 — IsChecked domyślnie false.
+                    CheckedChanged reaguje na zmianę stanu.
+                    e.Value zawiera nowy stan (true/false).
+                -->
+
+                <Label Text="Akceptuję regulamin i politykę prywatności"
+                       FontSize="13"
+                       VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="RegulaminError"
+                   Text="Musisz zaakceptować regulamin"
+                   TextColor="Red"
+                   FontSize="12"
+                   IsVisible="False" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 9: PRZYCISK REJESTRACJI                               -->
+            <!-- >>>Sekcja 7: Budowanie formularza                -->
+            <!-- ============================================================ -->
+            <Button x:Name="RejestrujButton"
+                    Text="Zarejestruj się"
+                    BackgroundColor="DarkBlue"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Margin="0,10,0,0"
+                    Clicked="OnRejestrujClicked" />
+
+
+            <!-- ============================================================ -->
+            <!-- SEKCJA 10: WYNIK REJESTRACJI                                 -->
+            <!-- ============================================================ -->
+            <Frame x:Name="WynikFrame"
+                   IsVisible="False"
+                   BackgroundColor="#E8F5E9"
+                   BorderColor="Green"
+                   CornerRadius="10"
+                   Padding="15">
+                <Label x:Name="WynikLabel"
+                       FontSize="14"
+                       TextColor="DarkGreen" />
+            </Frame>
+
+            <!-- Stopka -->
+            <Label Text="Koniec demo."
+                   HorizontalOptions="Center"
+                   FontSize="12"
+                   TextColor="Gray"
+                   Margin="0,10,0,30" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
+
